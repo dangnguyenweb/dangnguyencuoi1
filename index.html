@@ -5,11 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Vườn cây thông minh AR</title>
 
-<!-- Thư viện (tải từ internet, không cần cài gì) -->
+<!-- Thư viện (tải từ internet). THỨ TỰ BẮT BUỘC: (1) lõi MindAR -> (2) A-Frame -> (3) bộ gắn MindAR cho A-Frame -->
+<script src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.1.4/dist/mindar-image.prod.js"></script>
+<script>window.MINDAR || document.write('<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.4/dist/mindar-image.prod.js"><\/script>');</script>
+<script>window.MINDAR || document.write('<script src="https://unpkg.com/mind-ar@1.1.4/dist/mindar-image.prod.js"><\/script>');</script>
+
 <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
 <script>window.AFRAME || document.write('<script src="https://cdn.jsdelivr.net/npm/aframe@1.2.0/dist/aframe.min.js"><\/script>');</script>
+
 <script src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.1.4/dist/mindar-image-aframe.prod.js"></script>
-<!-- Dự phòng: nếu CDN chính bị chặn/lỗi thì thử CDN khác -->
 <script>(window.AFRAME && AFRAME.components['mindar-image']) || document.write('<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.4/dist/mindar-image-aframe.prod.js"><\/script>');</script>
 <script>(window.AFRAME && AFRAME.components['mindar-image']) || document.write('<script src="https://unpkg.com/mind-ar@1.1.4/dist/mindar-image-aframe.prod.js"><\/script>');</script>
 
@@ -987,8 +991,11 @@
 
   function bootAR() {
     var g = $('gate');
-    if (typeof AFRAME === 'undefined' || !AFRAME.components['mindar-image']) {
-      gateShow('bad', '<b>Không tải được thư viện AR</b> (mạng có thể đang chặn jsdelivr / unpkg).<br>Thử đổi Wi-Fi ↔ 4G rồi tải lại trang.', '🔄 Tải lại trang', true);
+    var missing = (typeof AFRAME === 'undefined') ? 'A-Frame (aframe.io)'
+                : (!window.MINDAR) ? 'lõi MindAR (mindar-image.prod.js)'
+                : (!AFRAME.components['mindar-image']) ? 'bộ gắn MindAR cho A-Frame (mindar-image-aframe.prod.js)' : '';
+    if (missing) {
+      gateShow('bad', '<b>Không tải được thư viện AR:</b> ' + missing + '.<br>Mạng có thể đang chặn jsdelivr / unpkg / aframe.io. Thử đổi Wi-Fi ↔ 4G rồi tải lại trang.', '🔄 Tải lại trang', true);
       return;
     }
     g.style.display = 'flex';
